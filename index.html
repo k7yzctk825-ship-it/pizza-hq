@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>핏자 비서실 본부 · 대표님</title>
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+  :root {
+    --bg: #f4ecde;
+    --card: #fffdf9;
+    --card-soft: #faf4e8;
+    --border: #e9decb;
+    --text: #2c241b;
+    --muted: #786b5c;
+    --mint: #2f9e85;
+    --mint-bg: #e7f6f1;
+    --mint-border: #bde4d9;
+    --warm-pill: #f6efe2;
+    --warm-pill-border: #e6d9c3;
+    --accent-red: #d9534f;
+    --accent-red-bg: #fdecec;
+    --accent-amber: #b87416;
+    --accent-amber-bg: #fef4e2;
+    --shadow-card: 0 10px 28px rgba(74, 56, 35, 0.08);
+    --shadow-pill: 0 4px 12px rgba(44, 36, 27, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px 12px 36px;
+    background: linear-gradient(180deg, #f6efe3 0%, #efe4d2 100%);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .hq-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5d4c39;
+    margin-bottom: 10px;
+  }
+
+  .hq-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #98e6cf 0%, #58c6a8 100%);
+    color: #16493d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 2px 6px rgba(88, 198, 168, 0.35);
+  }
+
+  .hq-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .hq-sub {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--warm-pill);
+    border: 1px solid var(--warm-pill-border);
+    color: #463a2c;
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+
+  .pill:active {
+    transform: scale(0.97);
+  }
+
+  .pill.green {
+    background: var(--mint-bg);
+    border-color: var(--mint-border);
+    color: #1c6b59;
+  }
+
+  .map-card {
+    padding: 16px 14px 18px;
+  }
+
+  .map-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5d5bc;
+    box-shadow: inset 0 0 0 1px rgba(120, 95, 65, 0.12);
+  }
+
+  .map-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .map-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.95);
+    border: 1.5px solid rgba(226, 211, 187, 0.98);
+    box-shadow: var(--shadow-pill);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #2f251b;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(.2,.9,.3,1.2), background 0.18s, border-color 0.18s, box-shadow 0.18s;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+
+  .map-pin:hover {
+    transform: translate(-50%, -54%) scale(1.04);
+  }
+
+  .map-pin.active {
+    background: #237f6b;
+    color: #ffffff;
+    border-color: #195f50;
+    box-shadow: 0 6px 16px rgba(35, 127, 107, 0.36);
+    transform: translate(-50%, -54%) scale(1.06);
+    z-index: 5;
+  }
+
+  .map-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 14px 0 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .quick-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 10px;
+    border-radius: 14px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #3a2f24;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .quick-btn.active {
+    background: var(--mint-bg);
+    border-color: var(--mint);
+    color: #196150;
+    box-shadow: 0 2px 8px rgba(47, 158, 133, 0.18);
+  }
+
+  .detail-card {
+    padding: 18px;
+  }
+
+  .detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .detail-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detail-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--warm-pill);
+    border: 1px solid var(--warm-pill-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .detail-title {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .detail-badge {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+
+  .detail-summary {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #4f4335;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .metric-box {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .metric-k {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .metric-v {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #eee4d4;
+  }
+
+  .tag {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 1px;
+  }
+
+  .tag.done { background: var(--mint-bg); color: #1b6d5a; }
+  .tag.next { background: var(--warm-pill); color: #69553d; }
+  .tag.alert { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.auto { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+  .task-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .task-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: var(--text);
+  }
+
+  .task-desc {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: #8f816f;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <section class="card">
+      <div class="hq-brand">
+        <span class="hq-avatar">ㅌ</span>
+        <span>핏자 비서실 본부</span>
+      </div>
+      <h1 class="hq-title">용빈 님, 6개 파트가 대기 중이에요</h1>
+      <p class="hq-sub">지도 위 파트 배지를 눌러 보세요. SMC 4개 지점과 고양이, 일정·루틴 현황이 바로 열립니다.</p>
+      <div class="status-pills">
+        <button class="pill" onclick="selectPart('schedule')">🌤️ 11월 29일 일요일</button>
+        <button class="pill green" onclick="selectPart('sillim5')">🟢 6개 파트 가동 중</button>
+        <button class="pill" onclick="selectPart('gwangmyeong')">🎹 SMC 4개 지점</button>
+        <button class="pill" onclick="selectPart('cat')">🐱 고양이 · 일정</button>
+      </div>
+    </section>
+
+    <section class="card map-card">
+      <div class="map-stage" id="mapStage">
+        <img src="./map.png" alt="핏자 비서실 본부 6개 파트 지도" />
+      </div>
+      <div class="map-hint">💡 지도 위 파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </section>
+
+    <section class="card detail-card" id="detailCard"></section>
+
+    <div class="footer-note">2026-11-29 기준 · 대표님 전용 비서실 대시보드</div>
+  </div>
+
+<script>
+  const PARTS = [{"id": "gwangmyeong", "emoji": "🎹", "label": "SMC 광명 1호점", "shortLabel": "광명 1호점", "pos": {"top": "23%", "left": "30%"}, "badge": "2024.07 첫 오픈 · 운영 중", "summary": "광명사거리역 인근 3층 매장(전체 큰방·창문방 구성)으로, SMC의 첫 시작점이에요.", "metrics": [{"k": "매장 특징", "v": "전체 큰방 · 창문방"}, {"k": "운영 상태", "v": "정상 운영 중"}], "items": [{"tag": "기본", "tagType": "done", "title": "이용 기준 및 안내", "desc": "보증금 30만 원 · 관악기/타악기 불가 · 주차 불가(인근 공영주차장 이용)"}, {"tag": "관리", "tagType": "auto", "title": "시설·수선 및 청결 관리", "desc": "입퇴실 규정 및 이용 수칙 중심 운영, 모서리/환풍기 먼지 주기적 점검"}, {"tag": "세무", "tagType": "next", "title": "사업용 계좌·경비 정리", "desc": "부가세·복식부기 대비 지출 증빙 및 경기신보 보증 매장의 보증·세무 관리"}]}, {"id": "guro", "emoji": "🎧", "label": "SMC 구로신도림점", "shortLabel": "구로신도림점", "pos": {"top": "47%", "left": "16%"}, "badge": "네이버 시간제 예약 가동 · 운영 중", "summary": "월대여와 네이버 시간제 예약을 함께 운영 중이며, 최근 입구·퇴실 안내문 12종 검수까지 마쳤어요.", "metrics": [{"k": "시간제 예약", "v": "네이버 예약 가동 중"}, {"k": "안내 자료", "v": "12종 검수 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "매장 안내문 12종 제작·검수", "desc": "입구·약도·퇴실·음식물 처리·이사/폐기물 안내문 오타·수치 전수 검수 완료"}, {"tag": "운영", "tagType": "done", "title": "시간제 예약 & 취소수수료 확인", "desc": "무통장입금 당일 취소(환불 0%·수수료 100%) 정상 적용 확인 및 연 50회 면제 확정"}, {"tag": "다음", "tagType": "next", "title": "24시간 운영·계좌 세팅 마무리", "desc": "네이버 예약 세부 시간 및 정산 계좌 변경 체크"}]}, {"id": "sillim1", "emoji": "❄️", "label": "SMC 신림 1호점", "shortLabel": "신림 1호점", "pos": {"top": "23%", "left": "70%"}, "badge": "에어컨 AS 마무리 · 운영 중", "summary": "실외기·7·8번방 에어컨 E151 에러 점검 및 S-NET 주소 매핑을 마치고 안정적으로 운영 중이에요.", "metrics": [{"k": "에어컨 AS", "v": "7·8번방 점검 완료"}, {"k": "제어 매핑", "v": "S-NET 0~5번 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "삼성 S-NET 실내기 매핑 완료", "desc": "주소 0~5번 = 12·9·8·7·10·11번방 시리얼 대조 완료"}, {"tag": "관리", "tagType": "auto", "title": "바닥 난방·사용규정·에어컨 안내", "desc": "웜톤 카드형 매장 안내문 4종 적용 완료"}, {"tag": "체크", "tagType": "next", "title": "정기 청소 및 방역 관리", "desc": "주 2~3회 무인 청소 체크리스트 및 배수구/습도 관리 유지"}]}, {"id": "sillim5", "emoji": "🚧", "label": "SMC 신림 5호점", "shortLabel": "신림 5호점", "pos": {"top": "47%", "left": "84%"}, "badge": "16개 룸 · 12월 20일 오픈 목표", "summary": "4번째로 여는 신규 지점(46.1평·16룸)! 보컬·미디·피아노 전용 및 바닥 플로팅 방음 공사가 진행 중이에요.", "metrics": [{"k": "규모·오픈", "v": "16룸 · 12/20경 목표"}, {"k": "웹페이지", "v": "smc-as · smc-new 배포"}], "items": [{"tag": "완료", "tagType": "done", "title": "고객 안내 웹페이지 2종 라이브", "desc": "태영디자인 AS 안내(smc-as) · 신규 소비자 안내(smc-new) GitHub Pages 배포 완료"}, {"tag": "확인", "tagType": "alert", "title": "남녀 화장실·전기 증설", "desc": "남자화장실 변기 앞 벽 샤워폭(700~800mm) 치수 확인 · 전기 선임서 제출 대기"}, {"tag": "다음", "tagType": "next", "title": "오픈 세팅 3가지", "desc": "당근 비즈프로필 4호 개설 · 스페이스클라우드+네이버 예약 병행 · 캐리어 에어컨 허브 설치"}]}, {"id": "cat", "emoji": "🐱", "label": "고양이 인스타", "shortLabel": "고양이 인스타", "pos": {"top": "74%", "left": "74%"}, "badge": "고양이 삼형제 계정 · 1.3만", "summary": "장남 우유·둘째 쿠키·막내 크림 삼형제 계정! 무자막 10초 9:16 릴스로 이틀에 한 번 업로드를 챙기고 있어요.", "metrics": [{"k": "팔로워", "v": "1.3만 (게시물 583)"}, {"k": "다음 알림", "v": "11월 30일(월) 20:00"}], "items": [{"tag": "보관", "tagType": "done", "title": "릴스 편집 스타일 & 레퍼런스", "desc": "자막 없이 10초 내외 9:16 풀스크린 컷본 · 저장 레퍼런스 예시 1번 보관 중"}, {"tag": "완료", "tagType": "done", "title": "최근 전달 영상", "desc": "10.9초 무자막 9:16 컷본(cat_reels_20261126.mp4) 전달 완료"}, {"tag": "예정", "tagType": "auto", "title": "이틀 간격 업로드 리마인드", "desc": "내일(11/30) 20:00 업로드 알림 예정 · 필요 시 해시태그 30개 복사용 바로 생성"}]}, {"id": "schedule", "emoji": "📅", "label": "일정·루틴", "shortLabel": "일정·루틴", "pos": {"top": "74%", "left": "26%"}, "badge": "19:5 단식 · 하루 9회 루틴", "summary": "12시 기상부터 자정 취침까지 19:5 간헐적 단식과 허리·감기 케어, 정오 브리핑이 매일 맞춰 돌아가고 있어요.", "metrics": [{"k": "식사 시간", "v": "13:00 ~ 18:00 (19:5)"}, {"k": "감량 목표", "v": "목표 체중 감량 진행 중"}], "items": [{"tag": "루틴", "tagType": "auto", "title": "매일 9회 건강 생활 알림", "desc": "13:00 첫 식사 · 13:40 휴식 · 16:00 수분 · 18:00 마지막 식사 · 21/22/23:30/00:00"}, {"tag": "케어", "tagType": "alert", "title": "컨디션 & 휴식 케어 수칙", "desc": "컨디션 저하 시 휴식 우선 및 침상 안정 · 식후 약 복용 & 따뜻한 물 수시 보충"}, {"tag": "매일", "tagType": "done", "title": "12:00 정오 기상 브리핑", "desc": "미온수 300ml · 서울 날씨 · 국내외 우량주 시세 · 오늘 일정 요약 전달"}]}];
+  let activeId = "sillim5";
+
+  const mapStage = document.getElementById("mapStage");
+  const quickGrid = document.getElementById("quickGrid");
+  const detailCard = document.getElementById("detailCard");
+
+  function renderControls() {
+    mapStage.querySelectorAll(".map-pin").forEach(el => el.remove());
+    quickGrid.innerHTML = "";
+
+    PARTS.forEach(p => {
+      const pin = document.createElement("button");
+      pin.className = "map-pin" + (p.id === activeId ? " active" : "");
+      pin.style.top = p.pos.top;
+      pin.style.left = p.pos.left;
+      pin.innerHTML = `<span>${p.emoji}</span><span>${p.shortLabel}</span>`;
+      pin.onclick = () => selectPart(p.id, false);
+      mapStage.appendChild(pin);
+
+      const btn = document.createElement("button");
+      btn.className = "quick-btn" + (p.id === activeId ? " active" : "");
+      btn.innerHTML = `<span>${p.emoji}</span><span>${p.label}</span>`;
+      btn.onclick = () => selectPart(p.id, true);
+      quickGrid.appendChild(btn);
+    });
+  }
+
+  function renderDetail() {
+    const p = PARTS.find(x => x.id === activeId) || PARTS[0];
+    detailCard.innerHTML = `
+      <div class="detail-head">
+        <div class="detail-title-wrap">
+          <div class="detail-icon">${p.emoji}</div>
+          <div>
+            <h2 class="detail-title">${p.label}</h2>
+            <span class="detail-badge">${p.badge}</span>
+          </div>
+        </div>
+      </div>
+      <p class="detail-summary">${p.summary}</p>
+      <div class="metrics">
+        ${p.metrics.map(m => `
+          <div class="metric-box">
+            <div class="metric-k">${m.k}</div>
+            <div class="metric-v">${m.v}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="task-list">
+        ${p.items.map(it => `
+          <div class="task-item">
+            <span class="tag ${it.tagType}">${it.tag}</span>
+            <div class="task-body">
+              <div class="task-title">${it.title}</div>
+              <div class="task-desc">${it.desc}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function selectPart(id, scroll = true) {
+    activeId = id;
+    renderControls();
+    renderDetail();
+    if (scroll) {
+      detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  renderControls();
+  renderDetail();
+</script>
+</body>
+</html>
