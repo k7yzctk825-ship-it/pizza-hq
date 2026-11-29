@@ -1670,6 +1670,10 @@
     const out = list.map(function (sp) {
       sp = sp && typeof sp === "object" ? sp : {};
       const d = defaultsById[sp.id] || {};
+      const defaultDatesByTitle = {};
+      (d.items || []).forEach(function (di) {
+        if (di && di.title && di.date) defaultDatesByTitle[di.title] = di.date;
+      });
       let metrics;
       if (Array.isArray(sp.metrics)) {
         metrics = sp.metrics.map(normalizeMetric).filter(function (m) {
@@ -1691,7 +1695,12 @@
         summary: sp.summary == null ? "" : String(sp.summary),
         placeUrl: sp.placeUrl == null ? (d.placeUrl || "") : String(sp.placeUrl),
         metrics: metrics,
-        items: (Array.isArray(sp.items) ? sp.items : []).map(normalizeItem)
+        items: (Array.isArray(sp.items) ? sp.items : []).map(function (raw) {
+          const it = normalizeItem(raw);
+          // 예전에 저장된 항목이라 날짜가 없으면, 기본 데이터의 같은 제목 항목 날짜를 채워 준다
+          if (!it.date && defaultDatesByTitle[it.title]) it.date = defaultDatesByTitle[it.title];
+          return it;
+        })
       };
     });
 
