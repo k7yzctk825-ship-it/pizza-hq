@@ -271,6 +271,156 @@
     letter-spacing: -0.02em;
   }
 
+  .detail-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  /* 네이버 플레이스 초록 N 배지 */
+  .naver-badge {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: #03c75a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: inherit;
+    box-shadow: 0 2px 6px rgba(3, 199, 90, 0.28);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .naver-badge:active {
+    transform: scale(0.94);
+    box-shadow: 0 1px 3px rgba(3, 199, 90, 0.3);
+  }
+
+  /* 날짜 배지 */
+  .date-chip {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7b6a52;
+    background: #f4efe4;
+    border: 1px solid #ece2cf;
+    white-space: nowrap;
+  }
+
+  /* 연도·날짜 필터 바 */
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+
+  .filter-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .year-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .year-row::-webkit-scrollbar { display: none; }
+
+  .year-chip {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b5c48;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .year-chip.on {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(47, 158, 133, 0.22);
+  }
+
+  .sort-btn {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px dashed #cdbfa9;
+    background: var(--card-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #6b5c48;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .sub-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-row select,
+  .sub-row input[type="date"] {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #4f4335;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .date-row input[type="date"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   .detail-badge {
     display: inline-block;
     margin-top: 2px;
@@ -290,9 +440,14 @@
 
   .metrics {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 14px;
+  }
+
+  .metrics-empty {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 12px;
   }
 
   .metric-box {
@@ -301,6 +456,46 @@
     border-radius: 14px;
     padding: 10px 12px;
     min-width: 0;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .metric-box:active {
+    border-color: var(--mint);
+    background: var(--mint-bg);
+  }
+
+  .metric-add {
+    border: 1.5px dashed #cdbfa9;
+    background: rgba(250, 244, 232, 0.5);
+    border-radius: 14px;
+    padding: 10px 8px;
+    min-height: 44px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: inherit;
+    color: #8a7a63;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .metric-add:active {
+    border-color: var(--mint);
+    background: var(--mint-bg);
+    color: #196150;
+  }
+
+  .metrics-empty .metric-add {
+    justify-self: start;
+    width: auto;
+    min-height: 0;
+    padding: 7px 14px;
   }
 
   .metric-k {
@@ -507,6 +702,152 @@
     background: #f3ece0;
   }
 
+  .media-rail {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 8px 0 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .media-rail::-webkit-scrollbar { display: none; }
+
+  .media-thumb { flex: 0 0 auto; margin-top: 0; }
+
+  .thumb-video {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2119;
+  }
+
+  .thumb-video-el {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-badge {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(20, 15, 10, 0.6);
+    color: #fff;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-badge.small {
+    position: absolute;
+    z-index: 3;
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+  }
+
+  .media-missing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .media-missing-txt {
+    font-size: 10px;
+    font-weight: 600;
+    color: #a99c8a;
+  }
+
+  /* 입력 시트 안 미디어 관리 */
+  .media-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .media-head-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .media-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #a99c8a;
+  }
+
+  .media-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 2px;
+  }
+
+  .media-none {
+    font-size: 11.5px;
+    color: #b3a795;
+    padding: 2px 0;
+  }
+
+  .draft-cell {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f3ece0;
+  }
+
+  .draft-thumb-el {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .draft-thumb-ph {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #a99c8a;
+  }
+
+  .draft-del {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: rgba(30, 22, 14, 0.62);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    z-index: 4;
+  }
+
   .empty-note {
     padding: 14px 4px;
     font-size: 12.5px;
@@ -682,19 +1023,181 @@
     color: #196150;
   }
 
+  .tag-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .tag-head-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .mini-link {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #6b5c48;
+    cursor: pointer;
+  }
+
+  .mini-link.on {
+    background: var(--mint-bg);
+    border-color: var(--mint);
+    color: #196150;
+  }
+
+  .tag-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .tag-mini {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 11px;
+    line-height: 1;
+    font-family: inherit;
+    color: #6b5c48;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tag-mini.del {
+    color: var(--accent-red);
+    border-color: #f0d3d3;
+    background: var(--accent-red-bg);
+  }
+
+  .tag-empty {
+    font-size: 12px;
+    color: #a99c8a;
+    line-height: 1.45;
+    padding: 2px 0;
+  }
+
+  .tag-add-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag-add-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .tag-add-row input:focus {
+    outline: none;
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(47, 158, 133, 0.13);
+  }
+
+  .mini-add {
+    padding: 8px 13px;
+    border-radius: 11px;
+    border: 1.5px dashed #cdbfa9;
+    background: var(--card-soft);
+    color: #5d4c39;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .mini-add.wide {
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+  }
+
+  .mini-add:active {
+    border-color: var(--mint);
+    background: #f3ead9;
+  }
+
+  .mini-cancel {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .field-hint {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: #a99c8a;
+    line-height: 1.45;
+  }
+
   .metric-row {
     display: flex;
+    align-items: center;
     gap: 6px;
     margin-bottom: 6px;
   }
 
-  .metric-row input[type="text"]:first-child {
-    flex: 0 0 38%;
+  .metric-row input[type="text"] {
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text);
+    min-width: 0;
   }
 
-  .metric-row input[type="text"]:last-child {
+  .metric-row .m-k {
+    flex: 0 0 34%;
+  }
+
+  .metric-row .m-v {
     flex: 1;
-    min-width: 0;
+  }
+
+  .row-del {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid #f0d3d3;
+    background: var(--accent-red-bg);
+    color: var(--accent-red);
+    font-size: 12px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
   }
 
   .photo-row {
@@ -810,6 +1313,58 @@
     font-weight: 800;
     cursor: pointer;
     font-family: inherit;
+    z-index: 3;
+  }
+
+  .lb-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 78vh;
+  }
+
+  .lb-stage video {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 14px;
+    display: block;
+    background: #000;
+  }
+
+  .lb-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #fff;
+  }
+
+  .lb-nav {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .lb-count {
+    min-width: 56px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
   }
 </style>
 </head>
@@ -857,18 +1412,32 @@
     </div>
   </div>
 
-  <!-- 사진 확대 -->
+  <!-- 사진·영상 확대 -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" type="button" data-close-lb="1" aria-label="닫기">✕</button>
-    <img id="lbImg" alt="첨부 사진 크게 보기" />
+    <div class="lb-stage">
+      <img id="lbImg" alt="첨부 사진 크게 보기" hidden />
+      <video id="lbVideo" controls playsinline webkit-playsinline preload="metadata" hidden></video>
+    </div>
+    <div class="lb-bar">
+      <button class="lb-nav" type="button" id="lbPrev" aria-label="이전" hidden>‹</button>
+      <span class="lb-count" id="lbCount"></span>
+      <button class="lb-nav" type="button" id="lbNext" aria-label="다음" hidden>›</button>
+    </div>
   </div>
 
 <script>
   /* ───────────── 기본 데이터 (최초 1회만 사용) ───────────── */
-  const DEFAULT_PARTS = [{"id": "gwangmyeong", "emoji": "🎹", "label": "SMC 광명 1호점", "shortLabel": "광명 1호점", "pos": {"top": "23%", "left": "30%"}, "badge": "2024.07 첫 오픈 · 운영 중", "summary": "광명사거리역 인근 3층 매장(전체 큰방·창문방 구성)으로, SMC의 첫 시작점이에요.", "metrics": [{"k": "매장 특징", "v": "전체 큰방 · 창문방"}, {"k": "운영 상태", "v": "정상 운영 중"}], "items": [{"tag": "기본", "tagType": "done", "title": "이용 기준 및 안내", "desc": "보증금 30만 원 · 관악기/타악기 불가 · 주차 불가(인근 공영주차장 이용)"}, {"tag": "관리", "tagType": "auto", "title": "시설·수선 및 청결 관리", "desc": "입퇴실 규정 및 이용 수칙 중심 운영, 모서리/환풍기 먼지 주기적 점검"}, {"tag": "세무", "tagType": "next", "title": "사업용 계좌·경비 정리", "desc": "부가세·복식부기 대비 지출 증빙 및 경기신보 보증 매장의 보증·세무 관리"}]}, {"id": "guro", "emoji": "🎧", "label": "SMC 구로신도림점", "shortLabel": "구로신도림점", "pos": {"top": "47%", "left": "16%"}, "badge": "네이버 시간제 예약 가동 · 운영 중", "summary": "월대여와 네이버 시간제 예약을 함께 운영 중이며, 최근 입구·퇴실 안내문 12종 검수까지 마쳤어요.", "metrics": [{"k": "시간제 예약", "v": "네이버 예약 가동 중"}, {"k": "안내 자료", "v": "12종 검수 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "매장 안내문 12종 제작·검수", "desc": "입구·약도·퇴실·음식물 처리·이사/폐기물 안내문 오타·수치 전수 검수 완료"}, {"tag": "운영", "tagType": "done", "title": "시간제 예약 & 취소수수료 확인", "desc": "무통장입금 당일 취소(환불 0%·수수료 100%) 정상 적용 확인 및 연 50회 면제 확정"}, {"tag": "다음", "tagType": "next", "title": "24시간 운영·계좌 세팅 마무리", "desc": "네이버 예약 세부 시간 및 정산 계좌 변경 체크"}]}, {"id": "sillim1", "emoji": "❄️", "label": "SMC 신림 1호점", "shortLabel": "신림 1호점", "pos": {"top": "23%", "left": "70%"}, "badge": "에어컨 AS 마무리 · 운영 중", "summary": "실외기·7·8번방 에어컨 E151 에러 점검 및 S-NET 주소 매핑을 마치고 안정적으로 운영 중이에요.", "metrics": [{"k": "에어컨 AS", "v": "7·8번방 점검 완료"}, {"k": "제어 매핑", "v": "S-NET 0~5번 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "삼성 S-NET 실내기 매핑 완료", "desc": "주소 0~5번 = 12·9·8·7·10·11번방 시리얼 대조 완료"}, {"tag": "관리", "tagType": "auto", "title": "바닥 난방·사용규정·에어컨 안내", "desc": "웜톤 카드형 매장 안내문 4종 적용 완료"}, {"tag": "체크", "tagType": "next", "title": "정기 청소 및 방역 관리", "desc": "주 2~3회 무인 청소 체크리스트 및 배수구/습도 관리 유지"}]}, {"id": "sillim5", "emoji": "🚧", "label": "SMC 신림 5호점", "shortLabel": "신림 5호점", "pos": {"top": "47%", "left": "84%"}, "badge": "16개 룸 · 12월 20일 오픈 목표", "summary": "4번째로 여는 신규 지점(46.1평·16룸)! 보컬·미디·피아노 전용 및 바닥 플로팅 방음 공사가 진행 중이에요.", "metrics": [{"k": "규모·오픈", "v": "16룸 · 12/20경 목표"}, {"k": "웹페이지", "v": "smc-as · smc-new 배포"}], "items": [{"tag": "완료", "tagType": "done", "title": "고객 안내 웹페이지 2종 라이브", "desc": "태영디자인 AS 안내(smc-as) · 신규 소비자 안내(smc-new) GitHub Pages 배포 완료"}, {"tag": "확인", "tagType": "alert", "title": "남녀 화장실·전기 증설", "desc": "남자화장실 변기 앞 벽 샤워폭(700~800mm) 치수 확인 · 전기 선임서 제출 대기"}, {"tag": "다음", "tagType": "next", "title": "오픈 세팅 3가지", "desc": "당근 비즈프로필 4호 개설 · 스페이스클라우드+네이버 예약 병행 · 캐리어 에어컨 허브 설치"}]}, {"id": "cat", "emoji": "🐱", "label": "고양이 인스타", "shortLabel": "고양이 인스타", "pos": {"top": "74%", "left": "74%"}, "badge": "고양이 삼형제 계정 · 1.3만", "summary": "장남 우유·둘째 쿠키·막내 크림 삼형제 계정! 무자막 10초 9:16 릴스로 이틀에 한 번 업로드를 챙기고 있어요.", "metrics": [{"k": "팔로워", "v": "1.3만 (게시물 583)"}, {"k": "다음 알림", "v": "11월 30일(월) 20:00"}], "items": [{"tag": "보관", "tagType": "done", "title": "릴스 편집 스타일 & 레퍼런스", "desc": "자막 없이 10초 내외 9:16 풀스크린 컷본 · 저장 레퍼런스 예시 1번 보관 중"}, {"tag": "완료", "tagType": "done", "title": "최근 전달 영상", "desc": "10.9초 무자막 9:16 컷본(cat_reels_20261126.mp4) 전달 완료"}, {"tag": "예정", "tagType": "auto", "title": "이틀 간격 업로드 리마인드", "desc": "내일(11/30) 20:00 업로드 알림 예정 · 필요 시 해시태그 30개 복사용 바로 생성"}]}, {"id": "schedule", "emoji": "📅", "label": "일정·루틴", "shortLabel": "일정·루틴", "pos": {"top": "74%", "left": "26%"}, "badge": "19:5 단식 · 하루 9회 루틴", "summary": "12시 기상부터 자정 취침까지 19:5 간헐적 단식과 컨디션 케어, 정오 브리핑이 매일 맞춰 돌아가고 있어요.", "metrics": [{"k": "식사 시간", "v": "13:00 ~ 18:00 (19:5)"}, {"k": "감량 목표", "v": "목표 체중 감량 진행 중"}], "items": [{"tag": "루틴", "tagType": "auto", "title": "매일 9회 건강 생활 알림", "desc": "13:00 첫 식사 · 13:40 휴식 · 16:00 수분 · 18:00 마지막 식사 · 21/22/23:30/00:00"}, {"tag": "케어", "tagType": "alert", "title": "컨디션 & 휴식 케어 수칙", "desc": "컨디션 저하 시 휴식 우선 및 침상 안정 · 식후 약 복용 & 따뜻한 물 수시 보충"}, {"tag": "매일", "tagType": "done", "title": "12:00 정오 기상 브리핑", "desc": "미온수 300ml · 서울 날씨 · 국내외 우량주 시세 · 오늘 일정 요약 전달"}]}];
+  const DEFAULT_PARTS = [{"id": "gwangmyeong", "emoji": "🎹", "label": "SMC 광명 1호점", "shortLabel": "광명 1호점", "pos": {"top": "23%", "left": "30%"}, "badge": "2024.07 첫 오픈 · 운영 중", "summary": "광명사거리역 인근 3층 매장(전체 큰방·창문방 구성)으로, SMC의 첫 시작점이에요.", "metrics": [{"k": "매장 특징", "v": "전체 큰방 · 창문방"}, {"k": "운영 상태", "v": "정상 운영 중"}], "items": [{"tag": "기본", "tagType": "done", "title": "이용 기준 및 안내", "desc": "보증금 30만 원 · 관악기/타악기 불가 · 주차 불가(인근 공영주차장 이용)", "date": "2024-07-01"}, {"tag": "관리", "tagType": "auto", "title": "시설·수선 및 청결 관리", "desc": "입퇴실 규정 및 이용 수칙 중심 운영, 모서리/환풍기 먼지 주기적 점검", "date": "2026-11-24"}, {"tag": "세무", "tagType": "next", "title": "사업용 계좌·경비 정리", "desc": "부가세·복식부기 대비 지출 증빙 및 경기신보 보증 매장의 보증·세무 관리", "date": "2026-11-28"}], "placeUrl": "https://naver.me/5nhKoPWW"}, {"id": "guro", "emoji": "🎧", "label": "SMC 구로신도림점", "shortLabel": "구로신도림점", "pos": {"top": "47%", "left": "16%"}, "badge": "네이버 시간제 예약 가동 · 운영 중", "summary": "월대여와 네이버 시간제 예약을 함께 운영 중이며, 최근 입구·퇴실 안내문 12종 검수까지 마쳤어요.", "metrics": [{"k": "시간제 예약", "v": "네이버 예약 가동 중"}, {"k": "안내 자료", "v": "12종 검수 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "매장 안내문 12종 제작·검수", "desc": "입구·약도·퇴실·음식물 처리·이사/폐기물 안내문 오타·수치 전수 검수 완료", "date": "2026-11-26"}, {"tag": "운영", "tagType": "done", "title": "시간제 예약 & 취소수수료 확인", "desc": "무통장입금 당일 취소(환불 0%·수수료 100%) 정상 적용 확인 및 연 50회 면제 확정", "date": "2026-11-27"}, {"tag": "다음", "tagType": "next", "title": "24시간 운영·계좌 세팅 마무리", "desc": "네이버 예약 세부 시간 및 정산 계좌 변경 체크", "date": "2026-11-29"}], "placeUrl": "https://map.naver.com/p/entry/place/2089996472"}, {"id": "sillim1", "emoji": "❄️", "label": "SMC 신림 1호점", "shortLabel": "신림 1호점", "pos": {"top": "23%", "left": "70%"}, "badge": "에어컨 AS 마무리 · 운영 중", "summary": "실외기·7·8번방 에어컨 E151 에러 점검 및 S-NET 주소 매핑을 마치고 안정적으로 운영 중이에요.", "metrics": [{"k": "에어컨 AS", "v": "7·8번방 점검 완료"}, {"k": "제어 매핑", "v": "S-NET 0~5번 완료"}], "items": [{"tag": "완료", "tagType": "done", "title": "삼성 S-NET 실내기 매핑 완료", "desc": "주소 0~5번 = 12·9·8·7·10·11번방 시리얼 대조 완료", "date": "2026-11-25"}, {"tag": "관리", "tagType": "auto", "title": "바닥 난방·사용규정·에어컨 안내", "desc": "웜톤 카드형 매장 안내문 4종 적용 완료", "date": "2026-11-24"}, {"tag": "체크", "tagType": "next", "title": "정기 청소 및 방역 관리", "desc": "주 2~3회 무인 청소 체크리스트 및 배수구/습도 관리 유지", "date": "2026-11-28"}], "placeUrl": "https://map.naver.com/p/entry/place/2050344578"}, {"id": "sillim5", "emoji": "🚧", "label": "SMC 신림 5호점", "shortLabel": "신림 5호점", "pos": {"top": "47%", "left": "84%"}, "badge": "16개 룸 · 12월 20일 오픈 목표", "summary": "4번째로 여는 신규 지점(46.1평·16룸)! 보컬·미디·피아노 전용 및 바닥 플로팅 방음 공사가 진행 중이에요.", "metrics": [{"k": "규모·오픈", "v": "16룸 · 12/20경 목표"}, {"k": "웹페이지", "v": "smc-as · smc-new 배포"}], "items": [{"tag": "완료", "tagType": "done", "title": "고객 안내 웹페이지 2종 라이브", "desc": "태영디자인 AS 안내(smc-as) · 신규 소비자 안내(smc-new) GitHub Pages 배포 완료", "date": "2026-11-27"}, {"tag": "확인", "tagType": "alert", "title": "남녀 화장실·전기 증설", "desc": "남자화장실 변기 앞 벽 샤워폭(700~800mm) 치수 확인 · 전기 선임서 제출 대기", "date": "2026-11-28"}, {"tag": "다음", "tagType": "next", "title": "오픈 세팅 3가지", "desc": "당근 비즈프로필 4호 개설 · 스페이스클라우드+네이버 예약 병행 · 캐리어 에어컨 허브 설치", "date": "2026-11-29"}], "placeUrl": "https://map.naver.com/p/entry/place/3703756936"}, {"id": "cat", "emoji": "🐱", "label": "고양이 인스타", "shortLabel": "고양이 인스타", "pos": {"top": "74%", "left": "74%"}, "badge": "고양이 삼형제 계정 · 1.3만", "summary": "장남 우유·둘째 쿠키·막내 크림 삼형제 계정! 무자막 10초 9:16 릴스로 이틀에 한 번 업로드를 챙기고 있어요.", "metrics": [{"k": "팔로워", "v": "1.3만 (게시물 583)"}, {"k": "다음 알림", "v": "11월 30일(월) 20:00"}], "items": [{"tag": "보관", "tagType": "done", "title": "릴스 편집 스타일 & 레퍼런스", "desc": "자막 없이 10초 내외 9:16 풀스크린 컷본 · 저장 레퍼런스 예시 1번 보관 중", "date": "2026-11-24"}, {"tag": "완료", "tagType": "done", "title": "최근 전달 영상", "desc": "10.9초 무자막 9:16 컷본(cat_reels_20261126.mp4) 전달 완료", "date": "2026-11-27"}, {"tag": "예정", "tagType": "auto", "title": "이틀 간격 업로드 리마인드", "desc": "내일(11/30) 20:00 업로드 알림 예정 · 필요 시 해시태그 30개 복사용 바로 생성", "date": "2026-11-30"}], "placeUrl": ""}, {"id": "schedule", "emoji": "📅", "label": "일정·루틴", "shortLabel": "일정·루틴", "pos": {"top": "74%", "left": "26%"}, "badge": "19:5 단식 · 하루 9회 루틴", "summary": "12시 기상부터 자정 취침까지 19:5 간헐적 단식과 컨디션 케어, 정오 브리핑이 매일 맞춰 돌아가고 있어요.", "metrics": [{"k": "식사 시간", "v": "13:00 ~ 18:00 (19:5)"}, {"k": "감량 목표", "v": "목표 체중 감량 진행 중"}], "items": [{"tag": "루틴", "tagType": "auto", "title": "매일 9회 건강 생활 알림", "desc": "13:00 첫 식사 · 13:40 휴식 · 16:00 수분 · 18:00 마지막 식사 · 21/22/23:30/00:00", "date": "2026-11-11"}, {"tag": "케어", "tagType": "alert", "title": "컨디션 & 휴식 케어 수칙", "desc": "컨디션 저하 시 휴식 우선 및 침상 안정 · 식후 약 복용 & 따뜻한 물 수시 보충", "date": "2026-11-11"}, {"tag": "매일", "tagType": "done", "title": "12:00 정오 기상 브리핑", "desc": "미온수 300ml · 서울 날씨 · 국내외 우량주 시세 · 오늘 일정 요약 전달", "date": "2026-11-30"}], "placeUrl": ""}];
 
   const STORE_KEY = "pizza_hq_data_v1";
-  const TAG_PRESETS = [
+  const TAGS_KEY = "pizza_hq_tags_v1";
+  const MEDIA_DB_NAME = "pizza_hq_media_v1";
+  const MEDIA_STORE = "media";
+  const MAX_PHOTOS = 10;
+  const MAX_VIDEOS = 10;
+
+  const DEFAULT_TAGS = [
     { label: "다음", type: "next" },
     { label: "확인", type: "alert" },
     { label: "자동", type: "auto" },
@@ -886,6 +1455,7 @@
   const sheetTitle = document.getElementById("sheetTitle");
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
+  const lbVideo = document.getElementById("lbVideo");
 
   /* ───────────── 유틸 ───────────── */
   function uid() {
@@ -906,17 +1476,188 @@
     return TAG_TYPES.indexOf(t) >= 0 ? t : "next";
   }
 
+  /* ───────────── 태그 목록 (localStorage) ───────────── */
+  function cloneDefaultTags() {
+    return JSON.parse(JSON.stringify(DEFAULT_TAGS));
+  }
+
+  function normalizeTags(raw) {
+    const out = [];
+    const seen = {};
+    (Array.isArray(raw) ? raw : []).forEach(function (t) {
+      const obj = t && typeof t === "object" ? t : { label: t };
+      const label = obj.label == null ? "" : String(obj.label).trim().slice(0, 20);
+      if (!label || seen[label]) return;
+      seen[label] = 1;
+      out.push({ label: label, type: safeTagType(obj.type) });
+    });
+    return out;
+  }
+
+  function loadTags() {
+    try {
+      const raw = localStorage.getItem(TAGS_KEY);
+      if (raw !== null) return normalizeTags(JSON.parse(raw));
+    } catch (e) {
+      /* 저장값이 깨졌으면 기본값으로 */
+    }
+    return cloneDefaultTags();
+  }
+
+  let tags = loadTags();
+
+  function persistTags() {
+    try {
+      localStorage.setItem(TAGS_KEY, JSON.stringify(tags));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ───────────── 미디어 저장소 (IndexedDB) ───────────── */
+  let mediaDBPromise = null;
+
+  function openMediaDB() {
+    if (!mediaDBPromise) {
+      mediaDBPromise = new Promise(function (resolve, reject) {
+        if (!window.indexedDB) { reject(new Error("no-indexeddb")); return; }
+        let req;
+        try {
+          req = indexedDB.open(MEDIA_DB_NAME, 1);
+        } catch (e) {
+          reject(e);
+          return;
+        }
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+            db.createObjectStore(MEDIA_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error || new Error("open-failed")); };
+        req.onblocked = function () { reject(new Error("blocked")); };
+      }).catch(function (err) {
+        mediaDBPromise = null;
+        throw err;
+      });
+    }
+    return mediaDBPromise;
+  }
+
+  function mediaStore(mode) {
+    return openMediaDB().then(function (db) {
+      return db.transaction(MEDIA_STORE, mode).objectStore(MEDIA_STORE);
+    });
+  }
+
+  function putMedia(rec) {
+    return mediaStore("readwrite").then(function (store) {
+      return new Promise(function (resolve, reject) {
+        const req = store.put(rec);
+        req.onsuccess = function () { resolve(rec.id); };
+        req.onerror = function () { reject(req.error || new Error("put-failed")); };
+      });
+    });
+  }
+
+  function getMedia(id) {
+    return mediaStore("readonly").then(function (store) {
+      return new Promise(function (resolve, reject) {
+        const req = store.get(id);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { reject(req.error || new Error("get-failed")); };
+      });
+    });
+  }
+
+  function deleteMedia(id) {
+    return mediaStore("readwrite").then(function (store) {
+      return new Promise(function (resolve) {
+        const req = store.delete(id);
+        req.onsuccess = function () { resolve(true); };
+        req.onerror = function () { resolve(false); };
+      });
+    }).catch(function () { return false; });
+  }
+
+  function clearMediaStore() {
+    return mediaStore("readwrite").then(function (store) {
+      return new Promise(function (resolve) {
+        const req = store.clear();
+        req.onsuccess = function () { resolve(true); };
+        req.onerror = function () { resolve(false); };
+      });
+    }).catch(function () { return false; });
+  }
+
+  /* Blob → 화면용 URL 캐시 (같은 미디어는 한 번만 만든다) */
+  const mediaURLs = Object.create(null);
+
+  function mediaURLAsync(id) {
+    if (mediaURLs[id]) return Promise.resolve(mediaURLs[id]);
+    return getMedia(id).then(function (rec) {
+      if (!rec || !rec.blob) return null;
+      if (!mediaURLs[id]) {
+        try {
+          mediaURLs[id] = URL.createObjectURL(rec.blob);
+        } catch (e) {
+          return null;
+        }
+      }
+      return mediaURLs[id];
+    }).catch(function () { return null; });
+  }
+
+  function dropMediaURL(id) {
+    if (mediaURLs[id]) {
+      try { URL.revokeObjectURL(mediaURLs[id]); } catch (e) { /* 무시 */ }
+      delete mediaURLs[id];
+    }
+  }
+
+  function dropAllMediaURLs() {
+    Object.keys(mediaURLs).forEach(function (k) {
+      try { URL.revokeObjectURL(mediaURLs[k]); } catch (e) { /* 무시 */ }
+      delete mediaURLs[k];
+    });
+  }
+
+  /* ───────────── 데이터 정규화 ───────────── */
   function normalizeItem(raw) {
     raw = raw && typeof raw === "object" ? raw : {};
+    const media = [];
+    let imageCount = 0;
+    let videoCount = 0;
+    (Array.isArray(raw.media) ? raw.media : []).forEach(function (m) {
+      if (!m || typeof m !== "object" || !m.id) return;
+      const type = m.type === "video" ? "video" : "image";
+      if (type === "image") {
+        if (imageCount >= MAX_PHOTOS) return;
+        imageCount++;
+      } else {
+        if (videoCount >= MAX_VIDEOS) return;
+        videoCount++;
+      }
+      media.push({ id: String(m.id), type: type });
+    });
     return {
       id: raw.id ? String(raw.id) : uid(),
       tag: raw.tag != null && String(raw.tag) !== "" ? String(raw.tag) : "메모",
       tagType: safeTagType(raw.tagType),
       title: raw.title == null ? "" : String(raw.title),
       desc: raw.desc == null ? "" : String(raw.desc),
+      date: typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "",
       photo: typeof raw.photo === "string" && raw.photo.indexOf("data:image/") === 0 ? raw.photo : null,
+      media: media,
       done: !!raw.done
     };
+  }
+
+  function normalizeMetric(m) {
+    m = m && typeof m === "object" ? m : {};
+    return { k: m.k == null ? "" : String(m.k), v: m.v == null ? "" : String(m.v) };
   }
 
   function normalizeParts(stored) {
@@ -929,13 +1670,16 @@
     const out = list.map(function (sp) {
       sp = sp && typeof sp === "object" ? sp : {};
       const d = defaultsById[sp.id] || {};
-      const metrics = Array.isArray(sp.metrics)
-        ? sp.metrics.slice(0, 2).map(function (m) {
-            m = m && typeof m === "object" ? m : {};
-            return { k: m.k == null ? "" : String(m.k), v: m.v == null ? "" : String(m.v) };
-          })
-        : [];
-      while (metrics.length < 2) metrics.push({ k: "", v: "" });
+      let metrics;
+      if (Array.isArray(sp.metrics)) {
+        metrics = sp.metrics.map(normalizeMetric).filter(function (m) {
+          return m.k !== "" || m.v !== "";
+        });
+      } else if (Array.isArray(d.metrics)) {
+        metrics = d.metrics.map(normalizeMetric);
+      } else {
+        metrics = [];
+      }
 
       return {
         id: sp.id ? String(sp.id) : (d.id || uid()),
@@ -945,6 +1689,7 @@
         pos: sp.pos && sp.pos.top && sp.pos.left ? { top: String(sp.pos.top), left: String(sp.pos.left) } : (d.pos || { top: "50%", left: "50%" }),
         badge: sp.badge == null ? "" : String(sp.badge),
         summary: sp.summary == null ? "" : String(sp.summary),
+        placeUrl: sp.placeUrl == null ? (d.placeUrl || "") : String(sp.placeUrl),
         metrics: metrics,
         items: (Array.isArray(sp.items) ? sp.items : []).map(normalizeItem)
       };
@@ -955,6 +1700,7 @@
       const found = out.some(function (p) { return p.id === d.id; });
       if (!found) {
         const copy = JSON.parse(JSON.stringify(d));
+        copy.metrics = (copy.metrics || []).map(normalizeMetric);
         copy.items = copy.items.map(normalizeItem);
         out.push(copy);
       }
@@ -989,7 +1735,7 @@
     }
   }
 
-  /* 변경 → 저장 실패(용량 초과) 시 원상 복구 */
+  /* 변경 → 저장 실패 시 원상 복구 */
   function commit(mutate) {
     const snapshot = JSON.stringify(state);
     try {
@@ -1003,7 +1749,7 @@
     if (!persist()) {
       state = JSON.parse(snapshot);
       renderAll();
-      alert("저장 공간이 가득 찼어요.\n사진이 많은 항목을 지우거나 사진을 빼고 다시 저장해 주세요.");
+      alert("저장 공간이 부족해 저장하지 못했어요.\n사진을 줄이거나 오래된 항목을 정리해 주세요.");
       return false;
     }
     return true;
@@ -1033,12 +1779,37 @@
     });
   }
 
+  /* 한 할 일의 미디어 목록 (예전 단일 photo + 새 media) */
+  function itemMediaList(it) {
+    const list = [];
+    if (it.photo) list.push({ legacy: it.photo, type: "image" });
+    (it.media || []).forEach(function (m) { list.push({ id: m.id, type: m.type }); });
+    return list;
+  }
+
+  function mediaRailHTML(it) {
+    const list = itemMediaList(it);
+    if (!list.length) return "";
+    return '<div class="media-rail">' + list.map(function (m, i) {
+      let inner;
+      if (m.legacy) {
+        inner = '<img class="thumb" src="' + m.legacy + '" alt="첨부 사진" />';
+      } else if (m.type === "video") {
+        inner = '<span class="thumb thumb-video" data-media-src="' + esc(m.id) + '"><span class="play-badge">▶</span></span>';
+      } else {
+        inner = '<img class="thumb" data-media-src="' + esc(m.id) + '" alt="첨부 사진" />';
+      }
+      return '<button class="thumb-btn media-thumb" type="button" data-act="media" data-idx="' + i + '" aria-label="' + (m.type === "video" ? "영상 크게 보기" : "사진 크게 보기") + '">' + inner + '</button>';
+    }).join("") + '</div>';
+  }
+
   function taskItemHTML(it) {
     return '<div class="task-item' + (it.done ? " is-done" : "") + '" data-id="' + esc(it.id) + '">' +
       '<button class="check' + (it.done ? " on" : "") + '" type="button" data-act="toggle" aria-label="완료 체크" aria-pressed="' + (it.done ? "true" : "false") + '"><span class="tick">✓</span></button>' +
       '<div class="task-main">' +
         '<div class="task-top">' +
           '<span class="tag ' + safeTagType(it.tagType) + '">' + esc(it.tag) + '</span>' +
+          (it.date ? '<span class="date-chip">' + esc(formatDateBadge(it.date)) + '</span>' : '') +
           '<div class="task-actions">' +
             '<button class="icon-btn" type="button" data-act="edit-task" aria-label="할 일 수정">✏️</button>' +
             '<button class="icon-btn" type="button" data-act="del-task" aria-label="할 일 삭제">🗑️</button>' +
@@ -1047,38 +1818,174 @@
         '<div class="task-body">' +
           '<div class="task-title">' + esc(it.title) + '</div>' +
           (it.desc ? '<div class="task-desc">' + esc(it.desc) + '</div>' : '') +
-          (it.photo ? '<button class="thumb-btn" type="button" data-act="photo" aria-label="사진 크게 보기"><img class="thumb" src="' + it.photo + '" alt="첨부 사진" /></button>' : '') +
+          mediaRailHTML(it) +
         '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function metricsHTML(p) {
+    if (!p.metrics.length) {
+      return '<div class="metrics metrics-empty">' +
+        '<button type="button" class="metric-add" data-act="edit-metrics">＋ 지표 추가</button>' +
+        '</div>';
+    }
+    return '<div class="metrics">' +
+      p.metrics.map(function (m) {
+        return '<button type="button" class="metric-box" data-act="edit-metrics">' +
+          '<div class="metric-k">' + esc(m.k) + '</div>' +
+          '<div class="metric-v">' + esc(m.v) + '</div>' +
+          '</button>';
+      }).join("") +
+      '<button type="button" class="metric-add" data-act="edit-metrics" aria-label="지표 추가">＋ 지표</button>' +
+      '</div>';
+  }
+
+  /* ───────────── 날짜 · 연도 필터 ───────────── */
+  const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function formatDateBadge(d) {
+    if (!d) return "";
+    const parts = String(d).split("-");
+    if (parts.length !== 3) return String(d);
+    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    const wd = isNaN(dt.getTime()) ? "" : WEEKDAY_KO[dt.getDay()];
+    return parts[0] + "." + parts[1] + "." + parts[2] + (wd ? " (" + wd + ")" : "");
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  const viewState = {};
+
+  function getView(id) {
+    if (!viewState[id]) viewState[id] = { year: "all", month: "all", date: "", sort: "desc" };
+    return viewState[id];
+  }
+
+  function sortItems(items, sort) {
+    const arr = items.slice();
+    if (sort === "asc") {
+      arr.sort(function (a, b) {
+        return (a.date || "9999-99-99").localeCompare(b.date || "9999-99-99");
+      });
+    } else {
+      arr.sort(function (a, b) {
+        return (b.date || "").localeCompare(a.date || "");
+      });
+    }
+    return arr;
+  }
+
+  function visibleItems(p) {
+    const v = getView(p.id);
+    const list = p.items.filter(function (it) {
+      if (v.date) return it.date === v.date;
+      if (v.year !== "all" || v.month !== "all") {
+        if (!it.date) return false;
+        if (v.year !== "all" && it.date.slice(0, 4) !== v.year) return false;
+        if (v.month !== "all" && it.date.slice(5, 7) !== v.month) return false;
+      }
+      return true;
+    });
+    return sortItems(list, v.sort);
+  }
+
+  function filterBarHTML(p) {
+    const v = getView(p.id);
+    const years = {};
+    p.items.forEach(function (it) { if (it.date) years[it.date.slice(0, 4)] = 1; });
+    const yearList = Object.keys(years).sort().reverse();
+    if (!yearList.length) return "";
+
+    let chips = '<button type="button" class="year-chip' + (v.year === "all" ? " on" : "") + '" data-act="filter-year" data-year="all">전체</button>';
+    chips += yearList.map(function (y) {
+      return '<button type="button" class="year-chip' + (v.year === y ? " on" : "") + '" data-act="filter-year" data-year="' + esc(y) + '">' + esc(y) + '년</button>';
+    }).join("");
+
+    let months = '<option value="all"' + (v.month === "all" ? " selected" : "") + '>월 전체</option>';
+    for (let m = 1; m <= 12; m++) {
+      const val = (m < 10 ? "0" : "") + m;
+      months += '<option value="' + val + '"' + (v.month === val ? " selected" : "") + '>' + m + '월</option>';
+    }
+
+    return '<div class="filter-bar">' +
+      '<div class="filter-top">' +
+        '<div class="year-row">' + chips + '</div>' +
+        '<button type="button" class="sort-btn" data-act="sort-toggle">' + (v.sort === "desc" ? "최신순 ↓" : "오래된순 ↑") + '</button>' +
+      '</div>' +
+      '<div class="sub-row">' +
+        '<select id="monthSel" aria-label="월 선택">' + months + '</select>' +
+        '<input type="date" id="dateFilter" value="' + esc(v.date) + '" aria-label="날짜 선택" />' +
       '</div>' +
     '</div>';
   }
 
   function renderDetail() {
     const p = currentPart();
-    const itemsHTML = p.items.length
-      ? p.items.map(taskItemHTML).join("")
-      : '<div class="empty-note">아직 등록된 할 일이 없어요. 아래 버튼으로 추가해 보세요.</div>';
+    const list = visibleItems(p);
+    const itemsHTML = list.length
+      ? list.map(taskItemHTML).join("")
+      : (p.items.length
+          ? '<div class="empty-note">이 조건에 맞는 할 일이 없어요.<br><button type="button" class="mini-link" data-act="filter-reset">필터 초기화</button></div>'
+          : '<div class="empty-note">아직 등록된 할 일이 없어요. 아래 버튼으로 추가해 보세요.</div>');
+    const navLink = /^https?:\/\//i.test(p.placeUrl || "") ? p.placeUrl : "";
+    const navBadge = navLink
+      ? '<a class="naver-badge" href="' + esc(navLink) + '" target="_blank" rel="noopener noreferrer" aria-label="네이버 플레이스에서 보기">N</a>'
+      : '';
 
     detailCard.innerHTML =
       '<div class="detail-head">' +
         '<div class="detail-title-wrap">' +
           '<div class="detail-icon">' + esc(p.emoji) + '</div>' +
           '<div>' +
-            '<h2 class="detail-title">' + esc(p.label) + '</h2>' +
+            '<div class="detail-title-row">' +
+              '<h2 class="detail-title">' + esc(p.label) + '</h2>' + navBadge +
+            '</div>' +
             '<span class="detail-badge">' + esc(p.badge) + '</span>' +
           '</div>' +
         '</div>' +
         '<button class="icon-btn gear" type="button" data-act="edit-part" aria-label="파트 정보 수정">⚙️</button>' +
       '</div>' +
       '<p class="detail-summary">' + esc(p.summary) + '</p>' +
-      '<div class="metrics">' +
-        p.metrics.map(function (m) {
-          return '<div class="metric-box"><div class="metric-k">' + esc(m.k) + '</div><div class="metric-v">' + esc(m.v) + '</div></div>';
-        }).join("") +
-      '</div>' +
+      metricsHTML(p) +
+      filterBarHTML(p) +
       '<div class="task-list">' + itemsHTML + '</div>' +
       '<button class="add-btn" type="button" data-act="add-task">＋ 할 일 추가</button>' +
       '<p class="save-note">체크·수정한 내용은 이 기기(브라우저)에 자동 저장돼요</p>';
+
+    hydrateCardMedia();
+  }
+
+  /* 처음 그릴 때는 src가 비어 있으니 IndexedDB에서 Blob을 받아 채운다 */
+  function hydrateCardMedia() {
+    detailCard.querySelectorAll("[data-media-src]").forEach(function (el) {
+      const id = el.getAttribute("data-media-src");
+      mediaURLAsync(id).then(function (url) {
+        if (!el.isConnected) return;
+        if (!url) {
+          el.classList.add("media-missing");
+          el.innerHTML = '<span class="media-missing-txt">불러오기 실패</span>';
+          return;
+        }
+        if (el.tagName === "IMG") {
+          el.src = url;
+          return;
+        }
+        if (el.querySelector(".thumb-video-el")) return;
+        const v = document.createElement("video");
+        v.className = "thumb-video-el";
+        v.src = url + "#t=0.1";
+        v.muted = true;
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.preload = "metadata";
+        el.insertBefore(v, el.firstChild);
+      });
+    });
   }
 
   function renderAll() {
@@ -1117,20 +2024,74 @@
     if (act === "del-task") {
       const it = p.items.find(function (x) { return x.id === itemId; });
       if (!it) return;
-      if (!confirm("이 할 일을 삭제할까요?\n\n" + (it.title || "(제목 없음)"))) return;
+      const mediaCount = itemMediaList(it).length;
+      const ask = "이 할 일을 삭제할까요?\n\n" + (it.title || "(제목 없음)") +
+        (mediaCount ? "\n첨부한 사진·영상 " + mediaCount + "개도 함께 지워집니다." : "");
+      if (!confirm(ask)) return;
+      const ids = (it.media || []).map(function (m) { return m.id; });
       const ok = commit(function () {
         const idx = p.items.indexOf(it);
         if (idx >= 0) p.items.splice(idx, 1);
       });
-      if (ok) renderDetail();
+      if (ok) {
+        ids.forEach(function (id) { deleteMedia(id); dropMediaURL(id); });
+        renderDetail();
+      }
       return;
     }
 
     if (act === "add-task") { openTaskSheet(null); return; }
     if (act === "edit-part") { openInfoSheet(); return; }
-    if (act === "photo") {
+    if (act === "edit-metrics") { openInfoSheet({ focusMetrics: true }); return; }
+
+    if (act === "filter-year") {
+      const v = getView(p.id);
+      v.year = btn.getAttribute("data-year") || "all";
+      v.date = "";
+      if (v.year === "all") v.month = "all";
+      renderDetail();
+      return;
+    }
+
+    if (act === "sort-toggle") {
+      const v = getView(p.id);
+      v.sort = v.sort === "desc" ? "asc" : "desc";
+      renderDetail();
+      return;
+    }
+
+    if (act === "filter-reset") {
+      viewState[p.id] = { year: "all", month: "all", date: "", sort: "desc" };
+      renderDetail();
+      return;
+    }
+
+    if (act === "media") {
       const it = p.items.find(function (x) { return x.id === itemId; });
-      if (it && it.photo) openLightbox(it.photo);
+      if (!it) return;
+      const list = itemMediaList(it);
+      if (!list.length) return;
+      const idx = parseInt(btn.getAttribute("data-idx"), 10) || 0;
+      openLightbox(list, idx);
+    }
+  });
+
+  /* 월·날짜 필터 (select / date 입력) */
+  detailCard.addEventListener("change", function (e) {
+    const v = getView(activeId);
+    if (e.target.id === "monthSel") {
+      v.month = e.target.value || "all";
+      v.date = "";
+      renderDetail();
+      return;
+    }
+    if (e.target.id === "dateFilter") {
+      v.date = e.target.value || "";
+      if (v.date) {
+        v.year = v.date.slice(0, 4);
+        v.month = "all";
+      }
+      renderDetail();
     }
   });
 
@@ -1169,11 +2130,32 @@
     });
   }
 
+  function dataURLToBlob(dataUrl) {
+    const parts = String(dataUrl).split(",");
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+    const bin = atob(parts[1] || "");
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function isImageFile(f) {
+    if (f.type && f.type.indexOf("image/") === 0) return true;
+    return /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(f.name || "");
+  }
+
+  function isVideoFile(f) {
+    if (f.type && f.type.indexOf("video/") === 0) return true;
+    return /\.(mp4|webm|mov|m4v|ogv|ogg)$/i.test(f.name || "");
+  }
+
   /* ───────────── 입력 시트 ───────────── */
   let sheetMode = null;      // "task" | "info"
   let sheetItemId = null;
   let draftTagType = "next";
-  let draftPhoto = null;
+  let draftMedia = [];             // { uid, type, blob? , src?, ownURL?, legacy?, id? }
+  let sheetOriginalMediaIds = [];
 
   /* 아이폰 키보드가 올라와도 입력칸이 가려지지 않게 시트를 띄운다 */
   function syncSheetViewport() {
@@ -1198,21 +2180,27 @@
     syncSheetViewport();
   }
 
+  function releaseDraftURLs() {
+    draftMedia.forEach(function (d) {
+      if (d.ownURL && d.src) {
+        try { URL.revokeObjectURL(d.src); } catch (e) { /* 무시 */ }
+      }
+    });
+  }
+
   function closeSheet() {
     sheetWrap.hidden = true;
     sheetWrap.style.transform = "";
     const sheetEl = sheetWrap.querySelector(".sheet");
     if (sheetEl) sheetEl.style.maxHeight = "";
+    releaseDraftURLs();
+    draftMedia = [];
+    sheetOriginalMediaIds = [];
     sheetBody.innerHTML = "";
     sheetActions.innerHTML = "";
     document.body.style.overflow = "";
     sheetMode = null;
     sheetItemId = null;
-    draftPhoto = null;
-  }
-
-  function tagChipHTML(label, type, on) {
-    return '<button type="button" class="tag-pick' + (on ? " on" : "") + '" data-tag="' + esc(label) + '" data-type="' + esc(type) + '">' + esc(label) + '</button>';
   }
 
   function openTaskSheet(itemId) {
@@ -1221,24 +2209,35 @@
     sheetMode = "task";
     sheetItemId = itemId || null;
 
-    const tagLabel = it ? it.tag : "다음";
-    draftTagType = it ? safeTagType(it.tagType) : "next";
-    draftPhoto = it && it.photo ? it.photo : null;
+    const firstTag = tags[0] ? tags[0] : null;
+    const tagLabel = it ? it.tag : (firstTag ? firstTag.label : "");
+    draftTagType = it ? safeTagType(it.tagType) : (firstTag ? safeTagType(firstTag.type) : "next");
+
+    draftMedia = [];
+    sheetOriginalMediaIds = [];
+    if (it) {
+      if (it.photo) draftMedia.push({ uid: "legacy", legacy: it.photo, src: it.photo, type: "image", ownURL: false });
+      (it.media || []).forEach(function (m) {
+        draftMedia.push({ uid: m.id, id: m.id, type: m.type, src: null, ownURL: false });
+        sheetOriginalMediaIds.push(m.id);
+      });
+    }
 
     sheetTitle.textContent = it ? "할 일 수정" : "할 일 추가";
 
-    // 현재 태그가 기본 목록에 없으면 칩으로 함께 보여줌
-    let chips = "";
-    const isPreset = TAG_PRESETS.some(function (t) { return t.label === tagLabel && t.type === draftTagType; });
-    if (!isPreset && tagLabel) chips += tagChipHTML(tagLabel, draftTagType, true);
-    chips += TAG_PRESETS.map(function (t) {
-      return tagChipHTML(t.label, t.type, isPreset && t.label === tagLabel);
-    }).join("");
-
     sheetBody.innerHTML =
       '<div class="field">' +
-        '<label>태그</label>' +
-        '<div class="tag-picks" id="tagPicks">' + chips + '</div>' +
+        '<div class="tag-head">' +
+          '<span class="tag-head-label">태그</span>' +
+          '<button type="button" class="mini-link" id="tagEditToggle">편집</button>' +
+        '</div>' +
+        '<div class="tag-picks" id="tagPicks"></div>' +
+        '<div class="tag-add-row" id="tagAddRow" hidden>' +
+          '<input type="text" id="tagNewInput" placeholder="새 태그 이름" maxlength="20" />' +
+          '<button type="button" class="mini-add" id="tagAddConfirm">추가</button>' +
+          '<button type="button" class="mini-cancel" id="tagAddCancel">취소</button>' +
+        '</div>' +
+        '<button type="button" class="mini-add wide" id="tagAddBtn">＋ 태그 추가</button>' +
       '</div>' +
       '<div class="field">' +
         '<label>태그 이름 (직접 입력 가능)</label>' +
@@ -1249,17 +2248,33 @@
         '<input type="text" id="fTitle" value="' + esc(it ? it.title : "") + '" placeholder="할 일 제목" />' +
       '</div>' +
       '<div class="field">' +
+        '<label>날짜</label>' +
+        '<div class="date-row">' +
+          '<input type="date" id="fDate" value="' + esc(it ? (it.date || "") : todayStr()) + '" />' +
+          '<button type="button" class="mini-cancel" id="dateClear">비우기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field">' +
         '<label>설명</label>' +
         '<textarea id="fDesc" placeholder="자세한 내용 (선택)">' + esc(it ? it.desc : "") + '</textarea>' +
       '</div>' +
       '<div class="field">' +
-        '<label>사진 (선택 · 자동 압축 저장)</label>' +
-        '<div class="photo-row">' +
-          '<button type="button" class="photo-pick" id="photoPick">📷 ' + (draftPhoto ? "사진 바꾸기" : "사진 선택") + '</button>' +
-          '<img class="photo-preview" id="photoPreview" alt="첨부 미리보기"' + (draftPhoto ? ' src="' + draftPhoto + '"' : ' hidden') + ' />' +
-          '<button type="button" class="photo-clear" id="photoClear"' + (draftPhoto ? "" : " hidden") + '>사진 빼기</button>' +
+        '<div class="media-head">' +
+          '<span class="media-head-label">사진 (자동 압축 · 최대 ' + MAX_PHOTOS + '장)</span>' +
+          '<span class="media-count" id="photoCount">0/' + MAX_PHOTOS + '</span>' +
         '</div>' +
-        '<input type="file" id="photoInput" accept="image/*" style="display:none" />' +
+        '<div class="media-grid" id="photoGrid"></div>' +
+        '<button type="button" class="mini-add wide" id="photoAddBtn">＋ 사진 추가</button>' +
+        '<input type="file" id="photoInput" accept="image/*" multiple style="display:none" />' +
+      '</div>' +
+      '<div class="field">' +
+        '<div class="media-head">' +
+          '<span class="media-head-label">영상 (최대 ' + MAX_VIDEOS + '개)</span>' +
+          '<span class="media-count" id="videoCount">0/' + MAX_VIDEOS + '</span>' +
+        '</div>' +
+        '<div class="media-grid" id="videoGrid"></div>' +
+        '<button type="button" class="mini-add wide" id="videoAddBtn">＋ 영상 추가</button>' +
+        '<input type="file" id="videoInput" accept="video/*" multiple style="display:none" />' +
       '</div>';
 
     sheetActions.innerHTML =
@@ -1268,16 +2283,81 @@
 
     openSheet();
     wireTaskSheet();
+
+    // 기존 미디어 썸네일 URL 채우기
+    const pending = draftMedia.filter(function (d) { return d.id && !d.src; });
+    if (pending.length) {
+      Promise.all(pending.map(function (d) {
+        return mediaURLAsync(d.id).then(function (url) { d.src = url || null; });
+      })).then(function () { renderDraftMedia(); });
+    }
   }
 
   function wireTaskSheet() {
     const picks = document.getElementById("tagPicks");
     const tagInput = document.getElementById("fTagLabel");
-    const photoInput = document.getElementById("photoInput");
-    const preview = document.getElementById("photoPreview");
-    const clearBtn = document.getElementById("photoClear");
+    let editMode = false;
+
+    function currentLabel() {
+      return tagInput ? tagInput.value.trim() : "";
+    }
+
+    function chipHTML(t) {
+      const on = t.label === currentLabel();
+      const chip = '<button type="button" class="tag-pick' + (on ? " on" : "") + '" data-tag="' + esc(t.label) + '" data-type="' + esc(t.type) + '">' + esc(t.label) + '</button>';
+      if (!editMode) return chip;
+      return '<span class="tag-cell">' + chip +
+        '<button type="button" class="tag-mini" data-tagact="rename" data-tag="' + esc(t.label) + '" aria-label="태그 이름 수정">✏️</button>' +
+        '<button type="button" class="tag-mini del" data-tagact="del" data-tag="' + esc(t.label) + '" aria-label="태그 삭제">✕</button>' +
+        '</span>';
+    }
+
+    function renderChips() {
+      const cur = currentLabel();
+      let html = "";
+      if (cur && !tags.some(function (t) { return t.label === cur; })) {
+        html += '<span class="tag-cell"><button type="button" class="tag-pick on" data-tag="' + esc(cur) + '" data-type="' + esc(draftTagType) + '">' + esc(cur) + '</button></span>';
+      }
+      html += tags.map(chipHTML).join("");
+      if (!tags.length && !cur) {
+        html = '<div class="tag-empty">저장된 태그가 없어요. ＋ 태그로 추가하거나 아래 칸에 직접 입력하세요.</div>';
+      }
+      picks.innerHTML = html;
+    }
 
     picks.addEventListener("click", function (e) {
+      const actBtn = e.target.closest("[data-tagact]");
+      if (actBtn) {
+        const name = actBtn.getAttribute("data-tag");
+        const idx = tags.findIndex(function (t) { return t.label === name; });
+        if (idx < 0) return;
+
+        if (actBtn.getAttribute("data-tagact") === "del") {
+          if (!confirm("'" + name + "' 태그를 목록에서 지울까요?\n이 태그로 저장된 할 일은 그대로 남아요.")) return;
+          tags.splice(idx, 1);
+          persistTags();
+          renderChips();
+          return;
+        }
+
+        const next = prompt("태그 이름을 바꿔 주세요.", name);
+        if (next === null) return;
+        const nn = String(next).trim().slice(0, 20);
+        if (!nn) { alert("태그 이름을 입력해 주세요."); return; }
+        if (nn !== name && tags.some(function (t) { return t.label === nn; })) {
+          alert("같은 이름의 태그가 이미 있어요.");
+          return;
+        }
+        tags[idx].label = nn;
+        persistTags();
+        if (currentLabel() === name) {
+          tagInput.value = nn;
+          draftTagType = safeTagType(tags[idx].type);
+        }
+        renderChips();
+        return;
+      }
+
       const chip = e.target.closest(".tag-pick");
       if (!chip) return;
       draftTagType = safeTagType(chip.getAttribute("data-type"));
@@ -1295,41 +2375,198 @@
       });
     }
 
-    document.getElementById("photoPick").addEventListener("click", function () { photoInput.click(); });
+    const editBtn = document.getElementById("tagEditToggle");
+    editBtn.addEventListener("click", function () {
+      editMode = !editMode;
+      editBtn.classList.toggle("on", editMode);
+      editBtn.textContent = editMode ? "완료" : "편집";
+      renderChips();
+    });
+
+    const addRow = document.getElementById("tagAddRow");
+    const addInput = document.getElementById("tagNewInput");
+    const addBtn = document.getElementById("tagAddBtn");
+
+    function openAddRow() {
+      addRow.hidden = false;
+      addBtn.hidden = true;
+      addInput.value = "";
+      addInput.focus();
+    }
+
+    function closeAddRow() {
+      addRow.hidden = true;
+      addBtn.hidden = false;
+    }
+
+    function confirmAddTag() {
+      const nn = addInput.value.trim().slice(0, 20);
+      if (!nn) { alert("태그 이름을 입력해 주세요."); addInput.focus(); return; }
+      let existing = tags.find(function (t) { return t.label === nn; });
+      if (!existing) {
+        tags.push({ label: nn, type: "next" });
+        persistTags();
+        existing = tags[tags.length - 1];
+      }
+      draftTagType = safeTagType(existing.type);
+      tagInput.value = nn;
+      closeAddRow();
+      renderChips();
+    }
+
+    addBtn.addEventListener("click", openAddRow);
+    document.getElementById("tagAddConfirm").addEventListener("click", confirmAddTag);
+    document.getElementById("tagAddCancel").addEventListener("click", closeAddRow);
+    addInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); confirmAddTag(); }
+    });
+
+    document.getElementById("dateClear").addEventListener("click", function () {
+      const d = document.getElementById("fDate");
+      if (d) d.value = "";
+    });
+
+    renderChips();
+
+    /* ── 미디어(사진·영상) ── */
+    const photoGrid = document.getElementById("photoGrid");
+    const videoGrid = document.getElementById("videoGrid");
+    const photoInput = document.getElementById("photoInput");
+    const videoInput = document.getElementById("videoInput");
+    const photoAddBtn = document.getElementById("photoAddBtn");
+    const videoAddBtn = document.getElementById("videoAddBtn");
+
+    function draftThumbHTML(d) {
+      let inner;
+      if (d.src) {
+        inner = d.type === "video"
+          ? '<video class="draft-thumb-el" src="' + esc(d.src) + '#t=0.1" muted playsinline preload="metadata"></video><span class="play-badge small">▶</span>'
+          : '<img class="draft-thumb-el" src="' + esc(d.src) + '" alt="" />';
+      } else {
+        inner = '<span class="draft-thumb-ph">' + (d.type === "video" ? "▶" : "…") + '</span>';
+      }
+      return '<div class="draft-cell">' + inner +
+        '<button type="button" class="draft-del" data-draft-del="' + esc(d.uid) + '" aria-label="이 미디어 삭제">✕</button>' +
+        '</div>';
+    }
+
+    function renderDraftMedia() {
+      const photos = draftMedia.filter(function (d) { return d.type === "image"; });
+      const videos = draftMedia.filter(function (d) { return d.type === "video"; });
+      document.getElementById("photoCount").textContent = photos.length + "/" + MAX_PHOTOS;
+      document.getElementById("videoCount").textContent = videos.length + "/" + MAX_VIDEOS;
+      photoGrid.innerHTML = photos.length ? photos.map(draftThumbHTML).join("") : '<div class="media-none">아직 없어요</div>';
+      videoGrid.innerHTML = videos.length ? videos.map(draftThumbHTML).join("") : '<div class="media-none">아직 없어요</div>';
+    }
+
+    function onDraftDelete(e) {
+      const btn = e.target.closest("[data-draft-del]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-draft-del");
+      const d = draftMedia.find(function (x) { return x.uid === key; });
+      if (!d) return;
+      if (d.ownURL && d.src) {
+        try { URL.revokeObjectURL(d.src); } catch (err) { /* 무시 */ }
+      }
+      draftMedia.splice(draftMedia.indexOf(d), 1);
+      renderDraftMedia();
+    }
+
+    photoGrid.addEventListener("click", onDraftDelete);
+    videoGrid.addEventListener("click", onDraftDelete);
+
+    function remaining(type) {
+      const have = draftMedia.filter(function (d) { return d.type === type; }).length;
+      return (type === "video" ? MAX_VIDEOS : MAX_PHOTOS) - have;
+    }
+
+    async function addPhotos(files) {
+      const list = Array.prototype.slice.call(files || []).filter(isImageFile);
+      if (!list.length) return;
+      const room = remaining("image");
+      if (room <= 0) {
+        alert("사진은 할 일 하나에 " + MAX_PHOTOS + "장까지 올릴 수 있어요.");
+        return;
+      }
+      let take = list;
+      if (list.length > room) {
+        alert("사진은 최대 " + MAX_PHOTOS + "장까지예요. " + room + "장만 추가할게요.");
+        take = list.slice(0, room);
+      }
+      const label = photoAddBtn.textContent;
+      photoAddBtn.disabled = true;
+      let failed = 0;
+      for (let i = 0; i < take.length; i++) {
+        photoAddBtn.textContent = "압축 중… (" + (i + 1) + "/" + take.length + ")";
+        try {
+          const dataUrl = await compressImage(take[i]);
+          draftMedia.push({
+            uid: uid(),
+            type: "image",
+            blob: dataURLToBlob(dataUrl),
+            src: dataUrl,
+            name: take[i].name || "",
+            ownURL: false
+          });
+          renderDraftMedia();
+        } catch (e) {
+          failed++;
+        }
+      }
+      photoAddBtn.disabled = false;
+      photoAddBtn.textContent = label;
+      if (failed) alert("사진 " + failed + "장을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.");
+    }
+
+    function addVideos(files) {
+      const list = Array.prototype.slice.call(files || []).filter(isVideoFile);
+      if (!list.length) return;
+      const room = remaining("video");
+      if (room <= 0) {
+        alert("영상은 할 일 하나에 " + MAX_VIDEOS + "개까지 올릴 수 있어요.");
+        return;
+      }
+      let take = list;
+      if (list.length > room) {
+        alert("영상은 최대 " + MAX_VIDEOS + "개까지예요. " + room + "개만 추가할게요.");
+        take = list.slice(0, room);
+      }
+      take.forEach(function (f) {
+        let url = "";
+        try { url = URL.createObjectURL(f); } catch (e) { url = ""; }
+        draftMedia.push({
+          uid: uid(),
+          type: "video",
+          blob: f,
+          src: url || null,
+          name: f.name || "",
+          ownURL: !!url
+        });
+      });
+      renderDraftMedia();
+    }
+
+    photoAddBtn.addEventListener("click", function () { photoInput.click(); });
+    videoAddBtn.addEventListener("click", function () { videoInput.click(); });
 
     photoInput.addEventListener("change", function () {
-      const file = photoInput.files && photoInput.files[0];
-      if (!file) return;
-      const btn = document.getElementById("photoPick");
-      btn.textContent = "압축 중…";
-      btn.disabled = true;
-      compressImage(file).then(function (dataUrl) {
-        draftPhoto = dataUrl;
-        preview.src = dataUrl;
-        preview.hidden = false;
-        clearBtn.hidden = false;
-        btn.textContent = "📷 사진 바꾸기";
-      }).catch(function () {
-        alert("사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.");
-        btn.textContent = "📷 사진 선택";
-      }).then(function () {
-        btn.disabled = false;
-        photoInput.value = "";
-      });
+      const files = Array.prototype.slice.call(photoInput.files || []);
+      photoInput.value = "";
+      addPhotos(files);
     });
 
-    clearBtn.addEventListener("click", function () {
-      draftPhoto = null;
-      preview.removeAttribute("src");
-      preview.hidden = true;
-      clearBtn.hidden = true;
-      document.getElementById("photoPick").textContent = "📷 사진 선택";
+    videoInput.addEventListener("change", function () {
+      const files = Array.prototype.slice.call(videoInput.files || []);
+      videoInput.value = "";
+      addVideos(files);
     });
+
+    renderDraftMedia();
 
     document.getElementById("sheetSaveBtn").addEventListener("click", saveTaskSheet);
   }
 
-  function saveTaskSheet() {
+  async function saveTaskSheet() {
     const p = currentPart();
     const titleEl = document.getElementById("fTitle");
     const descEl = document.getElementById("fDesc");
@@ -1344,6 +2581,46 @@
     }
     const tagLabel = (tagEl && tagEl.value.trim()) || "메모";
     const desc = descEl ? descEl.value.trim() : "";
+    const dateEl = document.getElementById("fDate");
+    let itemDate = dateEl ? dateEl.value : "";
+    if (itemDate && !/^\d{4}-\d{2}-\d{2}$/.test(itemDate)) itemDate = "";
+
+    const saveBtn = document.getElementById("sheetSaveBtn");
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "저장 중…"; }
+
+    // 1) 새로 붙인 사진·영상을 IndexedDB에 먼저 저장
+    const addedIds = [];
+    for (let i = 0; i < draftMedia.length; i++) {
+      const d = draftMedia[i];
+      if (!d.blob) continue;
+      const id = d.uid;
+      try {
+        await putMedia({
+          id: id,
+          type: d.type,
+          blob: d.blob,
+          name: d.name || "",
+          createdAt: Date.now()
+        });
+        addedIds.push(id);
+      } catch (e) {
+        addedIds.forEach(function (x) { deleteMedia(x); });
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "저장"; }
+        alert("사진·영상을 저장하지 못했어요.\n저장 공간이 부족하거나 브라우저가 막고 있을 수 있어요. 개수를 줄여 다시 시도해 주세요.");
+        return;
+      }
+    }
+
+    // 2) 목록·라벨은 localStorage에 저장
+    const media = [];
+    draftMedia.forEach(function (d) {
+      if (d.legacy) return;
+      media.push({ id: d.id || d.uid, type: d.type });
+    });
+    const keepLegacyPhoto = draftMedia.some(function (d) { return d.legacy; });
+    const keepIds = {};
+    media.forEach(function (m) { keepIds[m.id] = 1; });
+    const removedIds = sheetOriginalMediaIds.filter(function (id) { return !keepIds[id]; });
 
     const ok = commit(function () {
       if (sheetItemId) {
@@ -1353,7 +2630,9 @@
         it.tagType = draftTagType;
         it.title = title;
         it.desc = desc;
-        it.photo = draftPhoto;
+        it.date = itemDate;
+        it.media = media;
+        it.photo = keepLegacyPhoto ? it.photo : null;
       } else {
         p.items.push({
           id: uid(),
@@ -1361,20 +2640,39 @@
           tagType: draftTagType,
           title: title,
           desc: desc,
-          photo: draftPhoto,
+          date: itemDate,
+          photo: null,
+          media: media,
           done: false
         });
       }
     });
 
-    if (ok) {
-      closeSheet();
-      renderDetail();
+    if (!ok) {
+      addedIds.forEach(function (x) { deleteMedia(x); });
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "저장"; }
+      return;
     }
+
+    // 3) 뺀 미디어는 IndexedDB에서도 정리
+    removedIds.forEach(function (id) { deleteMedia(id); dropMediaURL(id); });
+
+    closeSheet();
+    renderDetail();
   }
 
-  /* ───────────── 파트 정보 수정 ───────────── */
-  function openInfoSheet() {
+  /* ───────────── 파트 정보 수정 (지표 포함) ───────────── */
+  function metricRowHTML(m) {
+    m = m && typeof m === "object" ? m : { k: "", v: "" };
+    return '<div class="metric-row">' +
+      '<input type="text" class="m-k" value="' + esc(m.k) + '" placeholder="라벨" maxlength="24" />' +
+      '<input type="text" class="m-v" value="' + esc(m.v) + '" placeholder="값" maxlength="60" />' +
+      '<button type="button" class="row-del" aria-label="이 지표 삭제">✕</button>' +
+      '</div>';
+  }
+
+  function openInfoSheet(opts) {
+    opts = opts || {};
     const p = currentPart();
     sheetMode = "info";
     sheetItemId = null;
@@ -1398,18 +2696,15 @@
         '<textarea id="fSummary" placeholder="이 파트를 한두 문장으로">' + esc(p.summary) + '</textarea>' +
       '</div>' +
       '<div class="field">' +
-        '<label>지표 1 (라벨 / 값)</label>' +
-        '<div class="metric-row">' +
-          '<input type="text" id="m1k" value="' + esc(p.metrics[0].k) + '" placeholder="라벨" />' +
-          '<input type="text" id="m1v" value="' + esc(p.metrics[0].v) + '" placeholder="값" />' +
-        '</div>' +
+        '<label>네이버 플레이스 링크</label>' +
+        '<input type="text" id="fPlace" value="' + esc(p.placeUrl || "") + '" placeholder="https://map.naver.com/p/entry/place/..." />' +
+        '<p class="field-hint">링크를 비우면 제목 옆 초록 N 버튼이 숨겨져요.</p>' +
       '</div>' +
-      '<div class="field">' +
-        '<label>지표 2 (라벨 / 값)</label>' +
-        '<div class="metric-row">' +
-          '<input type="text" id="m2k" value="' + esc(p.metrics[1].k) + '" placeholder="라벨" />' +
-          '<input type="text" id="m2v" value="' + esc(p.metrics[1].v) + '" placeholder="값" />' +
-        '</div>' +
+      '<div class="field" id="metricField">' +
+        '<label>지표 (' + p.metrics.length + '개)</label>' +
+        '<div id="metricRows">' + p.metrics.map(metricRowHTML).join("") + '</div>' +
+        '<p class="field-hint" id="metricEmptyHint"' + (p.metrics.length ? " hidden" : "") + '>지표가 하나도 없으면 카드에서 지표 영역이 숨겨져요.</p>' +
+        '<button type="button" class="mini-add wide" id="metricAddBtn">＋ 지표 추가</button>' +
       '</div>';
 
     sheetActions.innerHTML =
@@ -1417,7 +2712,40 @@
       '<button type="button" class="btn" data-close="1">취소</button>';
 
     openSheet();
+
+    const rows = document.getElementById("metricRows");
+    const hint = document.getElementById("metricEmptyHint");
+    const countLabel = document.querySelector("#metricField > label");
+
+    function syncMetricMeta() {
+      const n = rows.children.length;
+      hint.hidden = n > 0;
+      if (countLabel) countLabel.textContent = "지표 (" + n + "개)";
+    }
+
+    document.getElementById("metricAddBtn").addEventListener("click", function () {
+      rows.insertAdjacentHTML("beforeend", metricRowHTML(null));
+      syncMetricMeta();
+      const inputs = rows.querySelectorAll(".m-k");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    rows.addEventListener("click", function (e) {
+      const del = e.target.closest(".row-del");
+      if (!del) return;
+      const row = del.closest(".metric-row");
+      if (row) row.remove();
+      syncMetricMeta();
+    });
+
     document.getElementById("sheetSaveBtn").addEventListener("click", saveInfoSheet);
+
+    if (opts.focusMetrics) {
+      requestAnimationFrame(function () {
+        const field = document.getElementById("metricField");
+        if (field) field.scrollIntoView({ block: "center" });
+      });
+    }
   }
 
   function saveInfoSheet() {
@@ -1426,21 +2754,25 @@
     const shortLabel = document.getElementById("fShort").value.trim();
     const badge = document.getElementById("fBadge").value.trim();
     const summary = document.getElementById("fSummary").value.trim();
-    const m1 = {
-      k: document.getElementById("m1k").value.trim(),
-      v: document.getElementById("m1v").value.trim()
-    };
-    const m2 = {
-      k: document.getElementById("m2k").value.trim(),
-      v: document.getElementById("m2v").value.trim()
-    };
+    let placeUrl = (document.getElementById("fPlace").value || "").trim();
+    if (placeUrl && !/^https?:\/\//i.test(placeUrl)) placeUrl = "https://" + placeUrl;
+
+    const metrics = [];
+    document.querySelectorAll("#metricRows .metric-row").forEach(function (row) {
+      const kEl = row.querySelector(".m-k");
+      const vEl = row.querySelector(".m-v");
+      const k = kEl ? kEl.value.trim() : "";
+      const v = vEl ? vEl.value.trim() : "";
+      if (k || v) metrics.push({ k: k, v: v });
+    });
 
     const ok = commit(function () {
       if (label) p.label = label;
       p.shortLabel = shortLabel || label || p.label;
       p.badge = badge;
       p.summary = summary;
-      p.metrics = [m1, m2];
+      p.placeUrl = placeUrl;
+      p.metrics = metrics;
     });
 
     if (ok) {
@@ -1460,24 +2792,91 @@
     if (!sheetWrap.hidden) closeSheet();
   });
 
-  function openLightbox(src) {
-    lbImg.src = src;
+  let lbList = [];
+  let lbIndex = 0;
+
+  function openLightbox(list, index) {
+    lbList = Array.isArray(list) ? list : [];
+    if (!lbList.length) return;
+    lbIndex = Math.max(0, Math.min(index || 0, lbList.length - 1));
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    showLightboxItem();
   }
+
+  function showLightboxItem() {
+    const m = lbList[lbIndex];
+    lbImg.hidden = true;
+    lbImg.removeAttribute("src");
+    lbVideo.hidden = true;
+    lbVideo.pause();
+    lbVideo.removeAttribute("src");
+    lbVideo.load();
+
+    const multi = lbList.length > 1;
+    document.getElementById("lbPrev").hidden = !multi;
+    document.getElementById("lbNext").hidden = !multi;
+    const count = document.getElementById("lbCount");
+    count.textContent = multi ? (lbIndex + 1) + " / " + lbList.length : "";
+
+    if (!m) return;
+
+    function showImage(src) {
+      lbImg.src = src;
+      lbImg.hidden = false;
+    }
+
+    if (m.legacy) { showImage(m.legacy); return; }
+
+    mediaURLAsync(m.id).then(function (url) {
+      if (lightbox.hidden || lbList[lbIndex] !== m) return;
+      if (!url) {
+        count.textContent = "미디어를 불러오지 못했어요";
+        return;
+      }
+      if (m.type === "video") {
+        lbVideo.src = url;
+        lbVideo.hidden = false;
+      } else {
+        showImage(url);
+      }
+    });
+  }
+
+  function lbStep(step) {
+    if (lbList.length < 2) return;
+    lbIndex = (lbIndex + step + lbList.length) % lbList.length;
+    showLightboxItem();
+  }
+
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); lbStep(-1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); lbStep(1); });
 
   function closeLightbox() {
     lightbox.hidden = true;
+    lbImg.hidden = true;
     lbImg.removeAttribute("src");
+    lbVideo.pause();
+    lbVideo.hidden = true;
+    lbVideo.removeAttribute("src");
+    lbList = [];
     if (sheetWrap.hidden) document.body.style.overflow = "";
   }
 
-  lightbox.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close-lb]") || e.target === lightbox) closeLightbox();
+  });
 
   /* ───────────── 초기화 ───────────── */
   document.getElementById("resetBtn").addEventListener("click", function () {
-    if (!confirm("기본 상태로 되돌릴까요?\n직접 고친 내용과 사진이 모두 사라집니다.")) return;
-    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* 무시 */ }
+    if (!confirm("기본 상태로 되돌릴까요?\n직접 고친 내용과 사진·영상, 태그 목록이 모두 사라집니다.")) return;
+    try {
+      localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(TAGS_KEY);
+    } catch (e) { /* 무시 */ }
+    clearMediaStore();
+    dropAllMediaURLs();
+    tags = cloneDefaultTags();
     state = normalizeParts(null);
     activeId = state.some(function (p) { return p.id === "sillim5"; }) ? "sillim5" : state[0].id;
     persist();
@@ -1487,6 +2886,7 @@
 
   /* ───────────── 시작 ───────────── */
   renderAll();
+
 </script>
 </body>
 </html>
