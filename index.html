@@ -573,6 +573,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
+    transition: transform 0.18s ease;
   }
 
   .sheet-backdrop {
@@ -786,8 +787,11 @@
   }
 
   .lightbox img {
+    width: 100%;
+    height: auto;
     max-width: 100%;
-    max-height: 80vh;
+    max-height: 78vh;
+    object-fit: contain;
     border-radius: 14px;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
     display: block;
@@ -1172,13 +1176,34 @@
   let draftTagType = "next";
   let draftPhoto = null;
 
+  /* 아이폰 키보드가 올라와도 입력칸이 가려지지 않게 시트를 띄운다 */
+  function syncSheetViewport() {
+    if (sheetWrap.hidden) return;
+    const vv = window.visualViewport;
+    const sheetEl = sheetWrap.querySelector(".sheet");
+    if (!vv || !sheetEl) return;
+    const covered = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    sheetWrap.style.transform = covered > 40 ? "translateY(-" + Math.round(covered) + "px)" : "";
+    const target = Math.min(window.innerHeight * 0.86, vv.height - 14);
+    sheetEl.style.maxHeight = Math.max(240, Math.round(target)) + "px";
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncSheetViewport);
+    window.visualViewport.addEventListener("scroll", syncSheetViewport);
+  }
+
   function openSheet() {
     sheetWrap.hidden = false;
     document.body.style.overflow = "hidden";
+    syncSheetViewport();
   }
 
   function closeSheet() {
     sheetWrap.hidden = true;
+    sheetWrap.style.transform = "";
+    const sheetEl = sheetWrap.querySelector(".sheet");
+    if (sheetEl) sheetEl.style.maxHeight = "";
     sheetBody.innerHTML = "";
     sheetActions.innerHTML = "";
     document.body.style.overflow = "";
@@ -1231,7 +1256,7 @@
       '<div class="field">' +
         '<label>사진 (선택 · 자동 압축 저장)</label>' +
         '<div class="photo-row">' +
-          '<button type="button" class="photo-pick" id="photoPick">📷 사진 선택</button>' +
+          '<button type="button" class="photo-pick" id="photoPick">📷 ' + (draftPhoto ? "사진 바꾸기" : "사진 선택") + '</button>' +
           '<img class="photo-preview" id="photoPreview" alt="첨부 미리보기"' + (draftPhoto ? ' src="' + draftPhoto + '"' : ' hidden') + ' />' +
           '<button type="button" class="photo-clear" id="photoClear"' + (draftPhoto ? "" : " hidden") + '>사진 빼기</button>' +
         '</div>' +
@@ -1244,10 +1269,6 @@
 
     openSheet();
     wireTaskSheet();
-    setTimeout(function () {
-      const t = document.getElementById("fTitle");
-      if (t && !it) t.focus();
-    }, 240);
   }
 
   function wireTaskSheet() {
