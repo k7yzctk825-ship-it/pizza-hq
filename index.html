@@ -1382,6 +1382,14 @@
 
     sheetBody.innerHTML =
       '<div class="field">' +
+        '<label>파트 이름</label>' +
+        '<input type="text" id="fLabel" value="' + esc(p.label) + '" placeholder="예: SMC 신림 5호점" />' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>지도에 보이는 이름</label>' +
+        '<input type="text" id="fShort" value="' + esc(p.shortLabel) + '" placeholder="예: 신림 5호점" />' +
+      '</div>' +
+      '<div class="field">' +
         '<label>상태 배지</label>' +
         '<input type="text" id="fBadge" value="' + esc(p.badge) + '" placeholder="예: 16개 룸 · 12월 20일 오픈 목표" />' +
       '</div>' +
@@ -1414,6 +1422,8 @@
 
   function saveInfoSheet() {
     const p = currentPart();
+    const label = document.getElementById("fLabel").value.trim();
+    const shortLabel = document.getElementById("fShort").value.trim();
     const badge = document.getElementById("fBadge").value.trim();
     const summary = document.getElementById("fSummary").value.trim();
     const m1 = {
@@ -1426,6 +1436,8 @@
     };
 
     const ok = commit(function () {
+      if (label) p.label = label;
+      p.shortLabel = shortLabel || label || p.label;
       p.badge = badge;
       p.summary = summary;
       p.metrics = [m1, m2];
@@ -1433,7 +1445,7 @@
 
     if (ok) {
       closeSheet();
-      renderDetail();
+      renderAll();
     }
   }
 
