@@ -2300,14 +2300,6 @@
 
     openSheet();
     wireTaskSheet();
-
-    // 기존 미디어 썸네일 URL 채우기
-    const pending = draftMedia.filter(function (d) { return d.id && !d.src; });
-    if (pending.length) {
-      Promise.all(pending.map(function (d) {
-        return mediaURLAsync(d.id).then(function (url) { d.src = url || null; });
-      })).then(function () { renderDraftMedia(); });
-    }
   }
 
   function wireTaskSheet() {
@@ -2579,6 +2571,14 @@
     });
 
     renderDraftMedia();
+
+    // 기존 미디어 썸네일 URL 채우기 (IndexedDB → Blob URL)
+    const pending = draftMedia.filter(function (d) { return d.id && !d.src; });
+    if (pending.length) {
+      Promise.all(pending.map(function (d) {
+        return mediaURLAsync(d.id).then(function (url) { d.src = url || null; });
+      })).then(function () { renderDraftMedia(); });
+    }
 
     document.getElementById("sheetSaveBtn").addEventListener("click", saveTaskSheet);
   }
